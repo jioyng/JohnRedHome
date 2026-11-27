@@ -1,8 +1,8 @@
 {
-  "name": "MixCentro",
-  "short_name": "MixCentro",
-  "theme_color": "#d36060",
-  "background_color": "#f08e8e",
+  "name": "JohnRed Entertainment",
+  "short_name": "JohnRed",
+  "theme_color": "#b3001b",
+  "background_color": "#140004",
   "display": "standalone",
   "start_url": ".",
   "icons": [

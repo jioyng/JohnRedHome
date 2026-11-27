@@ -1,7 +1,11 @@
-const staticAssets=[
+const CACHE = 'johnred-static-v1';
+const staticAssets = [
     './',
+    './index.html',
     './style.css',
     './index.js',
+    './manifest.json',
+    './images/bg/background.jpg',
     './sounds/bubbles.mp3',
     './sounds/clay.mp3',
     './sounds/confetti.mp3',
@@ -10,35 +14,39 @@ const staticAssets=[
     './sounds/ufo.mp3'
 ];
 
-self.addEventListener('install', async event=>{
-    const cache = await caches.open('static-cache');
-    cache.addAll(staticAssets);
+self.addEventListener('install', event => {
+    event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(staticAssets)));
+    self.skipWaiting();
+});
+
+self.addEventListener('activate', event => {
+    // 예전 캐시(MixCentro 시절) 정리
+    event.waitUntil(
+        caches.keys().then(keys => Promise.all(
+            keys.filter(k => k !== CACHE).map(k => caches.delete(k))
+        ))
+    );
+    self.clients.claim();
 });
 
 self.addEventListener('fetch', event => {
     const req = event.request;
+    if (req.method !== 'GET') return;
     const url = new URL(req.url);
 
-    if(url.origin === location.url){
-        event.respondWith(cacheFirst(req));
-    } else {
-        event.respondWith(newtorkFirst(req));
+    // 내 사이트 파일만 처리 (게임 링크 등 외부 주소는 그대로 통과)
+    if (url.origin === location.origin) {
+        event.respondWith(networkFirst(req));
     }
 });
 
-async function cacheFirst(req){
-    const cachedResponse = caches.match(req);
-    return cachedResponse || fetch(req);
-}
-
-async function newtorkFirst(req){
-    const cache = await caches.open('dynamic-cache');
-
+async function networkFirst(req) {
+    const cache = await caches.open(CACHE);
     try {
         const res = await fetch(req);
-        cache.put(req, res.clone());
+        if (res.ok) cache.put(req, res.clone());
         return res;
     } catch (error) {
-        return await cache.match(req);
+        return (await cache.match(req)) || Response.error();
     }
 }
