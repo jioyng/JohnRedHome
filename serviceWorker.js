@@ -1,10 +1,10 @@
-const CACHE = 'johnred-static-v4';
+const CACHE = 'johnred-static-v5';
 const staticAssets = [
     './',
     './index.html',
-    './style.css',
-    './index.js',
-    './bgm.js',
+    './style.css?v=5',
+    './index.js?v=5',
+    './bgm.js?v=5',
     './manifest.json',
     './images/bg/background.jpg',
     './sounds/bubbles.mp3',
