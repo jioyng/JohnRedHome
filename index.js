@@ -5,7 +5,7 @@
 //   icon  : 게임 아이콘 이미지 경로 (없으면 비워두면 이름 첫 글자가 표시됨)
 //   sound : 눌렀을 때 나는 소리
 const GAMES = [
-  { name: 'Game 1', url: '#', icon: '', sound: './sounds/bubbles.mp3' },
+  { name: 'DodgeVertex', url: 'https://jioyng.github.io/DodgeVertex/', icon: './images/games/dodgevertex.png', sound: './sounds/bubbles.mp3' },
   { name: 'Game 2', url: '#', icon: '', sound: './sounds/clay.mp3' },
   { name: 'Game 3', url: '#', icon: '', sound: './sounds/confetti.mp3' },
   { name: 'Game 4', url: '#', icon: '', sound: './sounds/glimmer.mp3' },
