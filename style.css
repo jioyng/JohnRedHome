@@ -108,6 +108,28 @@ footer {
   line-height: 1.8;
 }
 
+.bgm-toggle {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  font-family: inherit;
+  font-size: 12px;
+  color: #fff;
+  background: #e0102a;
+  border: 1px solid #ff4d5e;
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(224, 16, 42, 0.6);
+  z-index: 10;
+}
+.bgm-toggle.off {
+  background: rgba(13, 0, 2, 0.8);
+  color: #ff9aa5;
+  box-shadow: none;
+}
+.bgm-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
 @media (max-width: 480px) {
   header h1 {
     font-size: 28px;
