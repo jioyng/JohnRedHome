@@ -55,6 +55,8 @@ window.addEventListener('load', () => {
 
     pad.addEventListener('click', (e) => {
       e.preventDefault();
+      // 게임 버튼을 누르면 배경음악은 끕니다 (다음 방문 때는 다시 ON)
+      if (window.JohnRedBGM) window.JohnRedBGM.stop();
       audio.currentTime = 0;
       audio.play().catch(() => {});
       pad.classList.add('hit');

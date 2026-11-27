@@ -123,15 +123,25 @@
     nextTime = ctx.currentTime + 0.05;
     clearInterval(timer);
     timer = setInterval(scheduler, 25);
-    master.gain.setTargetAtTime(VOLUME, ctx.currentTime, 0.5);
+    const g = master.gain;
+    g.cancelScheduledValues(ctx.currentTime);
+    g.setValueAtTime(0, ctx.currentTime);
+    g.linearRampToValueAtTime(VOLUME, ctx.currentTime + 1);
     updateButton();
   }
 
+  // 끄기: 소리를 짧게 줄인 뒤 오디오 자체를 멈춰서(suspend) 확실히 조용하게
   function stop() {
     if (!playing) return;
     playing = false;
-    master.gain.setTargetAtTime(0, ctx.currentTime, 0.15);
-    setTimeout(() => { if (!playing) clearInterval(timer); }, 400);
+    clearInterval(timer);
+    if (ctx) {
+      const g = master.gain;
+      g.cancelScheduledValues(ctx.currentTime);
+      g.setValueAtTime(g.value, ctx.currentTime);
+      g.linearRampToValueAtTime(0, ctx.currentTime + 0.1);
+      setTimeout(() => { if (!playing) ctx.suspend().catch(() => {}); }, 150);
+    }
     updateButton();
   }
 
@@ -172,6 +182,11 @@
       if (playing) ctx.resume();
     };
     ['pointerdown', 'touchend', 'keydown'].forEach((t) => document.addEventListener(t, unlock, true));
+  });
+
+  // 게임에서 '뒤로 가기'로 돌아오면 (끄기로 해둔 경우가 아니면) 다시 ON
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && btn && loadPref()) start();
   });
 
   window.JohnRedBGM = { start, stop };
