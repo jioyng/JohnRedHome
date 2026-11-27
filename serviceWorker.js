@@ -1,4 +1,4 @@
-const CACHE = 'johnred-static-v5';
+const CACHE = 'johnred-static-v6';
 const staticAssets = [
     './',
     './index.html',

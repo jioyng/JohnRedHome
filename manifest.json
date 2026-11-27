@@ -5,46 +5,56 @@
   "background_color": "#140004",
   "display": "standalone",
   "start_url": ".",
+  "scope": ".",
+  "description": "JohnRed Entertainment 게임 모음",
   "icons": [
     {
-      "src": "images/icons/icon-72x72.png",
+      "src": "images/icons/icon-72x72.png?v=5",
       "sizes": "72x72",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "images/icons/icon-96x96.png",
+      "src": "images/icons/icon-96x96.png?v=5",
       "sizes": "96x96",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "images/icons/icon-128x128.png",
+      "src": "images/icons/icon-128x128.png?v=5",
       "sizes": "128x128",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "images/icons/icon-144x144.png",
+      "src": "images/icons/icon-144x144.png?v=5",
       "sizes": "144x144",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "images/icons/icon-152x152.png",
+      "src": "images/icons/icon-152x152.png?v=5",
       "sizes": "152x152",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "images/icons/icon-192x192.png",
+      "src": "images/icons/icon-192x192.png?v=5",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "images/icons/icon-384x384.png",
+      "src": "images/icons/icon-384x384.png?v=5",
       "sizes": "384x384",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "images/icons/icon-512x512.png",
+      "src": "images/icons/icon-512x512.png?v=5",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ],
   "splash_pages": null
