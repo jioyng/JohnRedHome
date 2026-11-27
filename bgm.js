@@ -116,10 +116,12 @@
 
   function start() {
     if (!ctx) setup();
-    ctx.resume();
+    const p = ctx.resume();
+    if (p && p.catch) p.catch(() => {});
     if (playing) return;
     playing = true;
     nextTime = ctx.currentTime + 0.05;
+    clearInterval(timer);
     timer = setInterval(scheduler, 25);
     master.gain.setTargetAtTime(VOLUME, ctx.currentTime, 0.5);
     updateButton();
@@ -147,24 +149,29 @@
   window.addEventListener('load', () => {
     btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'bgm-toggle off';
-    btn.textContent = '♪ BGM OFF';
+    btn.className = 'bgm-toggle';
+    btn.textContent = '♪ BGM ON';
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       if (playing) { stop(); savePref(false); } else { start(); savePref(true); }
     });
     document.body.appendChild(btn);
 
-    // 처음 화면을 누르면 자동으로 음악 시작 (끄기로 해둔 경우 제외)
-    if (loadPref()) {
-      const first = () => {
-        document.removeEventListener('pointerdown', first);
-        document.removeEventListener('keydown', first);
-        if (loadPref()) start();
-      };
-      document.addEventListener('pointerdown', first);
-      document.addEventListener('keydown', first);
-    }
+    // 기본은 ON: 페이지가 열리면 바로 재생을 시도합니다.
+    // 브라우저가 자동재생을 막으면, 화면을 처음 누르는 순간 시작됩니다.
+    // 이전에 OFF 로 꺼둔 경우에만 꺼진 상태로 시작합니다.
+    if (!loadPref()) { updateButton(); return; }
+
+    start();
+    if (ctx.state === 'running') return;
+
+    // 자동재생이 막힌 경우: 화면 어디든 처음 누르면 소리가 나기 시작
+    // (BGM 버튼을 누른 경우는 버튼 자체가 음악을 끕니다)
+    const unlock = () => {
+      ['pointerdown', 'touchend', 'keydown'].forEach((t) => document.removeEventListener(t, unlock, true));
+      if (playing) ctx.resume();
+    };
+    ['pointerdown', 'touchend', 'keydown'].forEach((t) => document.addEventListener(t, unlock, true));
   });
 
   window.JohnRedBGM = { start, stop };

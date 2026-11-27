@@ -6,7 +6,7 @@
 //   sound : 눌렀을 때 나는 소리
 const GAMES = [
   { name: 'DodgeVertex', url: 'https://jioyng.github.io/DodgeVertex/', icon: './images/games/dodgevertex.png', sound: './sounds/bubbles.mp3' },
-  { name: '건닷지', url: 'https://jioyng.github.io/gd2026/', icon: './images/games/gd2026.png', sound: './sounds/clay.mp3' },
+  { name: 'gd2026', url: 'https://jioyng.github.io/gd2026/', icon: './images/games/gd2026.png', sound: './sounds/clay.mp3' },
   { name: 'Game 3', url: '#', icon: '', sound: './sounds/confetti.mp3' },
   { name: 'Game 4', url: '#', icon: '', sound: './sounds/glimmer.mp3' },
   { name: 'Game 5', url: '#', icon: '', sound: './sounds/moon.mp3' },
