@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <!-- 반도체 기판(PCB) 무늬 한 칸. 가로·세로로 이어 붙여도 선이 끊기지 않게 가장자리 좌표를 맞춤 -->
+  <g fill="none" stroke="#ff3b52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.45">
+    <!-- 가로로 지나가는 배선 (왼쪽 끝 ↔ 오른쪽 끝 y 같음) -->
+    <path d="M0 40 H70 L90 60 H150"/>
+    <path d="M0 120 H40 L60 100 H110"/>
+    <path d="M210 40 H250 L270 20 H320"/>
+    <path d="M230 200 H270 L290 220 H320"/>
+    <path d="M0 220 H30 L50 240 H90"/>
+    <path d="M0 290 H120 L140 270 H180"/>
+    <!-- 세로로 지나가는 배선 (위 끝 ↔ 아래 끝 x 같음) -->
+    <path d="M190 0 V30 L210 50 V110"/>
+    <path d="M30 0 V20"/>
+    <path d="M30 320 V260 L50 240"/>
+    <path d="M290 0 V80 L270 100 V130"/>
+    <path d="M290 320 V220"/>
+    <path d="M110 320 V300 L120 290"/>
+    <path d="M110 0 V20 L130 40 V60"/>
+    <!-- 반대쪽 가장자리와 이어지는 짧은 선 -->
+    <path d="M300 40 H320"/>
+    <path d="M300 120 H320"/>
+    <path d="M300 290 H320"/>
+    <path d="M0 20 H30"/>
+    <path d="M190 320 V305"/>
+    <!-- 칩으로 들어가는 배선 -->
+    <path d="M150 60 V120"/>
+    <path d="M110 100 V130 H120"/>
+    <path d="M270 130 H220"/>
+    <path d="M200 200 V230 H230"/>
+    <path d="M90 240 V190 H120"/>
+    <path d="M180 270 V200"/>
+  </g>
+
+  <!-- 가운데 칩 -->
+  <g>
+    <rect x="120" y="120" width="100" height="80" rx="4" fill="#1a0004" stroke="#ff3b52" stroke-width="2" opacity="0.7"/>
+    <rect x="132" y="132" width="76" height="56" rx="2" fill="none" stroke="#ff3b52" stroke-width="1" opacity="0.35"/>
+    <circle cx="134" cy="134" r="3" fill="#ff3b52" opacity="0.5"/>
+    <!-- 칩 다리 -->
+    <g stroke="#ff7a88" stroke-width="3" opacity="0.55">
+      <path d="M135 120 V112 M150 120 V112 M165 120 V112 M180 120 V112 M195 120 V112 M210 120 V112"/>
+      <path d="M135 200 V208 M150 200 V208 M165 200 V208 M180 200 V208 M195 200 V208 M210 200 V208"/>
+      <path d="M120 135 H112 M120 150 H112 M120 165 H112 M120 180 H112"/>
+      <path d="M220 135 H228 M220 150 H228 M220 165 H228 M220 180 H228"/>
+    </g>
+  </g>
+
+  <!-- 작은 부품 -->
+  <g fill="#1a0004" stroke="#ff3b52" stroke-width="1.5" opacity="0.6">
+    <rect x="40" y="150" width="30" height="14" rx="2"/>
+    <rect x="250" y="250" width="14" height="30" rx="2"/>
+    <rect x="240" y="60" width="30" height="14" rx="2"/>
+  </g>
+
+  <!-- 비아(구멍 뚫린 동그란 패드) -->
+  <g fill="#1a0004" stroke="#ff5d70" stroke-width="2" opacity="0.7">
+    <circle cx="150" cy="60" r="5"/>
+    <circle cx="110" cy="100" r="5"/>
+    <circle cx="30" cy="20" r="5"/>
+    <circle cx="210" cy="110" r="5"/>
+    <circle cx="130" cy="60" r="5"/>
+    <circle cx="270" cy="130" r="5"/>
+    <circle cx="230" cy="230" r="5"/>
+    <circle cx="90" cy="240" r="5"/>
+    <circle cx="180" cy="270" r="5"/>
+    <circle cx="120" cy="290" r="5"/>
+    <circle cx="290" cy="220" r="5"/>
+    <circle cx="55" cy="157" r="4"/>
+    <circle cx="210" cy="40" r="5"/>
+    <circle cx="150" cy="40" r="3"/>
+    <circle cx="300" cy="40" r="4"/>
+    <circle cx="300" cy="120" r="4"/>
+    <circle cx="300" cy="290" r="4"/>
+    <circle cx="190" cy="305" r="4"/>
+  </g>
+  <g fill="#ff5d70" opacity="0.35">
+    <circle cx="70" cy="70" r="2"/><circle cx="250" cy="160" r="2"/>
+    <circle cx="60" cy="300" r="2"/><circle cx="300" cy="300" r="2"/>
+  </g>
+</svg>
