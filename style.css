@@ -10,7 +10,7 @@ body {
   background-color: #140004;
   background-image:
     radial-gradient(ellipse at 50% 45%, rgba(224, 16, 42, 0.18), transparent 65%),
-    url('./images/bg/circuit.svg'),
+    url('./images/bg/circuit.svg?v=7'),
     linear-gradient(160deg, #6e000e, #140004);
   background-size: 100% 100%, 320px 320px, 100% 100%;
   background-repeat: no-repeat, repeat, no-repeat;
@@ -95,13 +95,16 @@ header p {
   word-break: keep-all;
 }
 
-/* 레드 계열 6가지 색 */
+/* 레드 계열 9가지 색 */
 .pad1 { background: #e0102a; }
 .pad2 { background: #b3001b; }
 .pad3 { background: #ff4d5e; }
 .pad4 { background: #8a0014; }
 .pad5 { background: #d6314a; }
 .pad6 { background: #5c000d; }
+.pad7 { background: #ff6b7a; }
+.pad8 { background: #9e0a22; }
+.pad9 { background: #e8394d; }
 
 footer {
   font-size: 12px;

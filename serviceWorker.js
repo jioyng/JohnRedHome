@@ -1,19 +1,22 @@
-const CACHE = 'johnred-static-v7';
+const CACHE = 'johnred-static-v8';
 const staticAssets = [
     './',
     './index.html',
-    './style.css?v=6',
-    './index.js?v=6',
-    './bgm.js?v=6',
-    './install.js?v=6',
+    './style.css?v=7',
+    './index.js?v=7',
+    './bgm.js?v=7',
+    './install.js?v=7',
     './manifest.json',
-    './images/bg/circuit.svg',
+    './images/bg/circuit.svg?v=7',
     './sounds/bubbles.mp3',
     './sounds/clay.mp3',
     './sounds/confetti.mp3',
     './sounds/glimmer.mp3',
     './sounds/moon.mp3',
-    './sounds/ufo.mp3'
+    './sounds/ufo.mp3',
+    './sounds/synth7.wav',
+    './sounds/synth8.wav',
+    './sounds/synth9.wav'
 ];
 
 self.addEventListener('install', event => {

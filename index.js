@@ -11,6 +11,9 @@ const GAMES = [
   { name: 'Game 4', url: '#', icon: '', sound: './sounds/glimmer.mp3' },
   { name: 'Game 5', url: '#', icon: '', sound: './sounds/moon.mp3' },
   { name: 'Game 6', url: '#', icon: '', sound: './sounds/ufo.mp3' },
+  { name: 'Game 7', url: '#', icon: '', sound: './sounds/synth7.wav' },
+  { name: 'Game 8', url: '#', icon: '', sound: './sounds/synth8.wav' },
+  { name: 'Game 9', url: '#', icon: '', sound: './sounds/synth9.wav' },
 ];
 
 // 소리가 들린 뒤 이동하도록 잠깐 기다리는 시간(ms)
